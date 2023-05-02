@@ -1,3 +1,9 @@
+SaaS-Platform provides 2-layer account system, the first layer is `Workspace` . The resources in one workspace is totally isolated from other workspaces. If one user want to move/copy resource between different workspaces, he can only use the way like share to meet his requirement. In first stage, we do not support this method. 
+
+Under the workspace layer, we introduce two concepts `user group` and `resource group` . User group is used to represent the organization structure.
+
+The `resource group` is the key design of the ACL control of the resource. The resource in one `resource group` use RBAC as access control rule. 
+
 # `user` and `workspace`
 
 **User** represents one customer who logins with `username+password` or `google login`....
@@ -9,21 +15,12 @@ After one user login successfully, he/she should choose the workspace which he/s
 One user can be belong to multiple workspace and one workspace can have multiple users in it.
 
 ## Register one new user
-When one customer register one new account, the system will automatically create one user and one `default` workspace which is bind to the user. This workspace is the user's default workspace. The user's default workspace is very special. You cannot add other user to it or remove the current user from the workspace. This workspace has same lifetime as the user. If the user is removed from the system , the default workspace will be removed from the system either.
+When one customer register one new account, the system will automatically create one user and one `default` workspace which is bind to the user. This workspace is the user's default workspace. The user's default workspace is nothing special.
 
 ## Create one new workspace
-One user can create a lot of workspace, and then the user can invite other users to this workspace. The user who creates the workspace will automatically become the workspace's admin. But the user can assign the admin role to other user in the workspace.
+One user can create a lot of workspace, and then the user can invite other users to this workspace. The user who creates the workspace will automatically become the workspace's owner. But the user can transfer the ownership to other user in the workspace.
 
-## Delete the workspace
-
-
-SaaS-Platform provides 2-layer account system, the first layer is `Workspace` . The resources in one workspace is totally isolated from other workspaces. If one user want to move/copy resource between different workspaces, he can only use the way like share to meet his requirement. In first stage, we do not support this method. 
-
-Under the workspace layer, we introduce two concepts `user group` and `resouce group` . User group is used to represent the organization structure.
-
-The `resource group` is the key design of the ACL control of the resource. The resource in one `resource group` use RBAC as access control rule. 
-
-# Concepts
+# Other Concepts
 
 ## User
 
